@@ -18,6 +18,16 @@ struct Order {
     let fulfillment: FulfillmentType
 }
 
+enum OrderFactory {
+    static func standardOrder(id: String) -> Order {
+        return Order(id: id, fulfillment: .standard)
+    }
+
+    static func subscriptionOrder(id: String) -> Order {
+        return Order(id: id, fulfillment: .subscription)
+    }
+}
+
 struct Cart {
     var items: [LineItem]
     var subtotalCents: Int
@@ -30,13 +40,6 @@ struct Cart {
             subtotalCents: subtotal,
             cachedSubtotalLabel: CurrencyFormatter.string(fromCents: subtotal)
         )
-    }
-
-    mutating func applyPriceOverride(sku: String, newPriceCents: Int) {
-        for i in items.indices where items[i].sku == sku {
-            items[i].priceCents = newPriceCents
-        }
-        subtotalCents = items.reduce(0) { $0 + $1.priceCents * $1.quantity }
     }
 }
 
