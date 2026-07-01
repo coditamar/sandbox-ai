@@ -3,6 +3,8 @@ import Foundation
 enum FulfillmentType {
     case standard
     case subscription
+    case sameDayDelivery
+    case freight
 }
 
 struct LineItem {
@@ -28,6 +30,13 @@ struct Cart {
             subtotalCents: subtotal,
             cachedSubtotalLabel: CurrencyFormatter.string(fromCents: subtotal)
         )
+    }
+
+    mutating func applyPriceOverride(sku: String, newPriceCents: Int) {
+        for i in items.indices where items[i].sku == sku {
+            items[i].priceCents = newPriceCents
+        }
+        subtotalCents = items.reduce(0) { $0 + $1.priceCents * $1.quantity }
     }
 }
 
