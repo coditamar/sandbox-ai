@@ -55,6 +55,13 @@ final class PLPViewModel {
             return
         }
 
+        // On search, Buy It Again leads the results: it sits above the
+        // "Members also searched for" rail and the Sort & Filter bar.
+        if isTypeSearch {
+            positionBuyItAgainAtTopForSearch(in: &newMap, currentIndex: buyItAgainIndex)
+            return
+        }
+
         var targetIndex: Int?
 
         if let sortFilterIndex = newMap.firstIndex(of: Sections.sortAndFilter.rawValue) {
@@ -66,6 +73,12 @@ final class PLPViewModel {
             newMap.insert(section, at: target)
         }
 
+        sectionIndexMap = newMap
+    }
+
+    private func positionBuyItAgainAtTopForSearch(in newMap: inout [Int], currentIndex: Int) {
+        let section = newMap.remove(at: currentIndex)
+        newMap.insert(section, at: 0)
         sectionIndexMap = newMap
     }
 
